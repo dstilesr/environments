@@ -8,7 +8,6 @@ import json
 
 from flask import Flask, request, abort
 from gevent.pywsgi import WSGIServer
-import bjoern
 import sentry_sdk
 from sentry_sdk.integrations.flask import FlaskIntegration
 
@@ -191,16 +190,12 @@ def main():
     # TODO: this starts the built-in server, which isn't the most
     # efficient.  We should use something better.
     #
-    if os.environ.get("WSGI_FRAMEWORK") == "GEVENT":
-        app.logger.info("Starting gevent based server")
-        from gevent_ws import WebSocketHandler
-        svc = WSGIServer(('0.0.0.0', RUNTIME_PORT),
-                         app,
-                         handler_class=WebSocketHandler)
-        svc.serve_forever()
-    else:
-        app.logger.info("Starting bjoern based server")
-        bjoern.run(app, '0.0.0.0', RUNTIME_PORT, reuse_port=True)
+    app.logger.info("Starting gevent based server")
+    from gevent_ws import WebSocketHandler
+    svc = WSGIServer(('0.0.0.0', RUNTIME_PORT),
+                     app,
+                     handler_class=WebSocketHandler)
+    svc.serve_forever()
 
 
 main()
