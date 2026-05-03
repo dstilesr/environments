@@ -3,7 +3,7 @@
 #
 
 from flask import request, redirect
-import redis
+import valkey as redis
 
 # Connect to redis.
 redisConnection = redis.StrictRedis(host='redis.guestbook', port=6379, db=0)

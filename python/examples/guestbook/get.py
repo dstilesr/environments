@@ -4,7 +4,7 @@
 #
 
 from flask import current_app, escape
-import redis
+import valkey as redis
 
 # Connect to redis.  This is run only when this file is loaded; as
 # long as the pod is alive, the connection is reused.
